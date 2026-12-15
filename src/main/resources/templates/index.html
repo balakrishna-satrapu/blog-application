@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Application - Feed</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div>
+    <h1>My Blog Application</h1>
+    <div class="posts-container">
+        <div class="post-container" th:each="post : ${postsList}">
+            <div class="post-header">
+                <h2 class="title" th:text="${post.title}"></h2>
+                <button class="view-post-btn">View Post</button>
+            </div>
+            <div class="info">
+                <h4 th:text="${post.author}"></h4>
+                <h5 th:text="${post.createdAt}"></h5>
+            </div>
+            <p class="content" th:text="${post.content}"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
