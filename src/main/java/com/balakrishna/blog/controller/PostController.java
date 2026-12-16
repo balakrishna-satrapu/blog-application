@@ -69,5 +69,19 @@ public class PostController {
         return "index";
     }
 
+    @GetMapping("/{id}")
+    public String showPost(@PathVariable long id, Model model) {
+        model.addAttribute("post", postService.getPostById(id));
 
+        return "/posts/post.html";
+    }
+
+    @GetMapping("/search")
+    public String showSearchedPosts(@RequestParam String postTitle, Model model) {
+        List<Post> searchedPostsList = postService.getPostsByTitle(postTitle);
+
+        model.addAttribute("postsList", searchedPostsList);
+
+        return "index";
+    }
 }

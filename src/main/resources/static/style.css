@@ -47,6 +47,62 @@ h1 {
     overflow-wrap: anywhere;
 }
 
-.view-post-btn {
-    height: 25px;
+.post-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left:50px;
+    padding-right: 50px;
+    border-bottom: 1px solid #ddd;
+}
+
+.post-nav-bar h3 {
+    font-size: 22px;
+}
+
+.post {
+    max-width: 800px;
+    margin: 50px auto;
+    padding-left: 35px;
+    padding-right: 35px;
+    border: 1px solid black;
+}
+
+.post-nav-bar a {
+    cursor: pointer;
+}
+
+/* Post Title */
+.post h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Author and Date */
+.post-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Post Content */
+.post p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.nav-bar {
+    margin-left: 60px;
+    margin-right: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-bar {
+    display: flex;
+    gap: 20px;
 }

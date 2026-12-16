@@ -2,17 +2,38 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Blog Application - Feed</title>
+    <title>Blog Application</title>
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
 <div>
-    <h1>My Blog Application</h1>
+
+    <div class="nav-bar">
+        <h1>My Blog Application</h1>
+        <form class="search-bar"
+              th:action="@{/posts/search}"
+              method="get">
+
+            <input
+                    id="search-box"
+                    type="text"
+                    name="postTitle"
+                    placeholder="Search posts..."
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+    </div>
+
     <div class="posts-container">
         <div class="post-container" th:each="post : ${postsList}">
             <div class="post-header">
                 <h2 class="title" th:text="${post.title}"></h2>
-                <button class="view-post-btn">View Post</button>
+                <a th:href="@{/posts/{id}(id=${post.id})}"
+                   class="view-post">
+                    View Post
+                </a>
             </div>
             <div class="info">
                 <h4 th:text="${post.author}"></h4>

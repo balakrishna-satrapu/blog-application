@@ -59,4 +59,8 @@ public class PostService {
     public List<Post> getPosts() {
         return postRepository.findAll();
     }
+
+    public List<Post> getPostsByTitle(String postTitle) {
+        return postRepository.findAllByTitle(postTitle);
+    }
 }
