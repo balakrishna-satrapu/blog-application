@@ -3,6 +3,7 @@ package com.balakrishna.blog.service;
 import com.balakrishna.blog.dto.RequestPostDto;
 import com.balakrishna.blog.entity.Post;
 import com.balakrishna.blog.repository.PostRepository;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -62,5 +63,19 @@ public class PostService {
 
     public List<Post> getPostsByTitle(String postTitle) {
         return postRepository.findAllByTitle(postTitle);
+    }
+
+    public Post updatePostById(long id, @Valid RequestPostDto requestPostDto) {
+
+        Post savedPost = this.getPostById(id);
+
+        savedPost.setTitle(requestPostDto.getTitle());
+        savedPost.setContent(requestPostDto.getContent());
+
+        return postRepository.save(savedPost);
+    }
+
+    public void deletePostById(long id) {
+        postRepository.deleteById(id);
     }
 }

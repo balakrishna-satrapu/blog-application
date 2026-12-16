@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog-creation</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div id="new-post-container">
+    <h1 th:text="${msg}"></h1>
+    <form th:action="@{/posts/feed}" method="get">
+        <button type="submit"> Go To Home </button>
+    </form>
+</div>
+</body>
+</html>

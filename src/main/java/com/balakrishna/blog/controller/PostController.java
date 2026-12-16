@@ -5,6 +5,7 @@ import com.balakrishna.blog.entity.Post;
 import com.balakrishna.blog.service.PostService;
 import jakarta.validation.Valid;
 import lombok.Getter;
+import org.apache.coyote.Request;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -24,7 +25,7 @@ public class PostController {
     }
 
     @PostMapping("/create")
-    public String createPost(@Valid @RequestBody RequestPostDto requestPostDto, BindingResult bindingResult) {
+    public String createPost(@Valid @ModelAttribute RequestPostDto requestPostDto, BindingResult bindingResult, Model model) {
         // validations of post
         if (bindingResult.hasErrors()) {
             return "posts/create-post";
@@ -32,12 +33,14 @@ public class PostController {
 
         Post savedPost = postService.savePost(requestPostDto, false);
 
-        return "post saved";
+        model.addAttribute("msg", "Your Post created successfully");
+
+        return "message";
         // return "redirect:/posts/" + savedPost.getId();
     }
 
     @PostMapping("/publish")
-    public String publishPost(@Valid @RequestBody RequestPostDto requestPostDto, BindingResult bindingResult) {
+    public String publishPost(@Valid @ModelAttribute RequestPostDto requestPostDto, BindingResult bindingResult, Model model) {
         // validations of post
         if (bindingResult.hasErrors()) {
             return "posts/create-post";
@@ -45,7 +48,9 @@ public class PostController {
 
         Post savedPost = postService.savePost(requestPostDto, true);
 
-        return "post published";
+        model.addAttribute("msg", "Your Post is Published");
+
+        return "message";
         // return "redirect:/posts/" + savedPost.getId();
     }
 
@@ -83,5 +88,37 @@ public class PostController {
         model.addAttribute("postsList", searchedPostsList);
 
         return "index";
+    }
+
+    @GetMapping("/newPost")
+    public String showCreatePostForm(Model model) {
+        return "posts/new-post.html";
+    }
+
+    @GetMapping("/update/{id}")
+    public String updatePost(@PathVariable long id, Model model) {
+        Post post = postService.getPostById(id);
+
+        model.addAttribute("post", post);
+
+        return "posts/edit-post.html";
+    }
+
+    @PostMapping("/edit/{id}")
+    public String editPost(@PathVariable long id,@Valid @ModelAttribute RequestPostDto requestPostDto, Model model) {
+        Post post = postService.updatePostById(id, requestPostDto);
+
+        model.addAttribute("msg", "Your Post Edited Successfully");
+
+        return "message";
+    }
+
+    @PostMapping("/delete/{id}")
+    public String deletePost(@PathVariable long id, Model model){
+        postService.deletePostById(id);
+
+        model.addAttribute("msg", "Your Post Deleted Successfully");
+
+        return "message";
     }
 }

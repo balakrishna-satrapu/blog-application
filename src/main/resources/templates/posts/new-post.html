@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog-creation</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div id="new-post-container">
+    <h1 id="new-post-heading">New Post</h1>
+   <form id="new-post-form" th:action="@{/posts/publish}" method="post">
+       <input id="new-post-title" type="text" name="title" placeholder="Title">
+<!--       <input id="new-post-tags" type="text" name="tags" placeholder="Tags">-->
+       <textarea id="new-post-content" name="content" rows="5" cols="40"></textarea>
+       <button type="submit">Publish</button>
+   </form>
+</div>
+</body>
+</html>

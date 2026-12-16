@@ -10,30 +10,59 @@
 
     <div class="nav-bar">
         <h1>My Blog Application</h1>
-        <form class="search-bar"
-              th:action="@{/posts/search}"
-              method="get">
 
-            <input
-                    id="search-box"
-                    type="text"
-                    name="postTitle"
-                    placeholder="Search posts..."
-            >
+        <div class="search-bar">
+            <a th:href="@{/posts/newPost}">New post</a>
 
-            <button type="submit">Search</button>
+            <form th:action="@{/posts/search}" method="get">
 
-        </form>
+                <input id="search-box" type="text" name="postTitle" placeholder="Search posts..." >
+
+                <button type="submit">Search</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <div class="sub-nav-bar">
+        <label for="filter-categories">Filter:</label>
+
+        <select name="filter" id="filter-categories">
+            <option value="tags">Tags</option>
+            <option value="author">Author</option>
+            <option value="date">Date and Time</option>
+        </select>
+
+        <label for="sort-categories">Sort:</label>
+
+        <select name="sort" id="sort-categories">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+        </select>
     </div>
 
     <div class="posts-container">
         <div class="post-container" th:each="post : ${postsList}">
             <div class="post-header">
                 <h2 class="title" th:text="${post.title}"></h2>
-                <a th:href="@{/posts/{id}(id=${post.id})}"
-                   class="view-post">
-                    View Post
-                </a>
+                <div class="post-header-btns">
+
+                    <form th:action="@{/posts/{id}(id=${post.id})}"
+                          method="get">
+                        <button type="submit">view</button>
+                    </form>
+
+                    <form th:action="@{/posts/update/{id}(id=${post.id})}"
+                          method="get">
+                        <button type="submit">Edit</button>
+                    </form>
+
+                    <form th:action="@{/posts/delete/{id}(id=${post.id})}"
+                          method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
             </div>
             <div class="info">
                 <h4 th:text="${post.author}"></h4>
