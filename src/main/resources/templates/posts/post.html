@@ -9,8 +9,14 @@
 <div>
     <div class="post-nav-bar">
         <h3>My Bolg Application</h3>
-        <a>Login</a>
+        <form th:action="@{/posts/feed}" method="get">
+            <button type="submit"> Go To Home </button>
+        </form>
+        <form th:action="@{/posts/feed}" method="get">
+            <button type="submit">Login</button>
+        </form>
     </div>
+
     <div class="post">
         <h1 th:text="${post.title}"></h1>
         <div class="post-info">
@@ -18,6 +24,42 @@
             <h4 th:text="${post.createdAt}">Date and Time</h4>
         </div>
         <p th:text="${post.content}"></p>
+
+        <form th:action="@{/comments/{id}(id=${post.id})}"
+              method="get">
+            <button type="submit">comment</button>
+        </form>
+    </div>
+
+    <div id="comments-main-container">
+        <h1 id="comments-heading">Comments</h1>
+        <div class="comments-container">
+            <div class="comment-container" th:each="comment : ${commentsList}">
+
+                <div class="comment-header">
+                    <p class="comment-name" th:text="${comment.name}"></p>
+                    <p class="comment-email" th:text="${comment.email}"></p>
+                    <p class="comment-created-at" th:text="${comment.createdAt}"></p>
+                </div>
+
+                <p class="comment-content" th:text="${comment.comment}"></p>
+
+                <div class="comment-actions">
+                    <form class="comment-edit-form"
+                          th:action="@{/comments/update/{id}(id=${comment.id})}"
+                          method="get">
+                        <button type="submit">Edit</button>
+                    </form>
+
+                    <form class="comment-delete-form"
+                          th:action="@{/comments/delete/{postId}/{id}(postId=${post.id}, id=${comment.id})}"
+                          method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
     </div>
 </div>
 </body>

@@ -1,7 +1,9 @@
 package com.balakrishna.blog.controller;
 
 import com.balakrishna.blog.dto.RequestPostDto;
+import com.balakrishna.blog.entity.Comment;
 import com.balakrishna.blog.entity.Post;
+import com.balakrishna.blog.service.CommentService;
 import com.balakrishna.blog.service.PostService;
 import jakarta.validation.Valid;
 import lombok.Getter;
@@ -20,8 +22,11 @@ public class PostController {
 
     private final PostService postService;
 
-    public PostController(PostService postService) {
+    private final CommentService commentService;
+
+    public PostController(PostService postService, CommentService commentService) {
         this.postService = postService;
+        this.commentService = commentService;
     }
 
     @PostMapping("/create")
@@ -48,9 +53,7 @@ public class PostController {
 
         Post savedPost = postService.savePost(requestPostDto, true);
 
-        model.addAttribute("msg", "Your Post is Published");
-
-        return "message";
+        return "redirect: /posts/feed";
         // return "redirect:/posts/" + savedPost.getId();
     }
 
@@ -76,7 +79,12 @@ public class PostController {
 
     @GetMapping("/{id}")
     public String showPost(@PathVariable long id, Model model) {
+
+        List<Comment> commentsList = commentService.getAllCommentsByPostId(id);
+
         model.addAttribute("post", postService.getPostById(id));
+
+        model.addAttribute("commentsList", commentsList);
 
         return "/posts/post.html";
     }
@@ -108,17 +116,13 @@ public class PostController {
     public String editPost(@PathVariable long id,@Valid @ModelAttribute RequestPostDto requestPostDto, Model model) {
         Post post = postService.updatePostById(id, requestPostDto);
 
-        model.addAttribute("msg", "Your Post Edited Successfully");
-
-        return "message";
+        return "redirect: /posts/feed";
     }
 
     @PostMapping("/delete/{id}")
-    public String deletePost(@PathVariable long id, Model model){
+    public String deletePost(@PathVariable long id, Model model) {
         postService.deletePostById(id);
 
-        model.addAttribute("msg", "Your Post Deleted Successfully");
-
-        return "message";
+        return "redirect: /posts/feed";
     }
 }

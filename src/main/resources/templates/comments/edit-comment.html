@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div id="new-comment-container">
+    <h1 id="new-comment-heading">Edit your comment on this post</h1>
+    <form id="new-comment-form" th:action="@{/comments/edit/{id}(id=${comment.id})}" method="post">
+        <input id="new-comment-name" type="text" name="name" th:value="${comment.name}">
+        <input id="new-comment-email" type="email" name="email" th:value="${comment.email}">
+        <textarea id="new-comment-content" name="comment" rows="2" th:text="${comment.comment}"></textarea>
+        <button type="submit">Add Changes</button>
+    </form>
+</div>
+</body>
+</html>
