@@ -4,7 +4,7 @@ WORKDIR /app
 COPY pom.xml .
 RUN mvn -B dependency:go-offline
 
-COPY src ./src
+COPY .. ./src
 RUN mvn -B clean package -DskipTests
 
 FROM eclipse-temurin:17-jre
